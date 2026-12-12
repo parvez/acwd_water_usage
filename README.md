@@ -1,5 +1,17 @@
 # ACWD Water Usage for Home Assistant
 
+> [!IMPORTANT]
+> **This project is no longer maintained. Please use [ha-acwd](https://github.com/funkadelic/ha-acwd) instead.**
+>
+> Thank you to everyone who used this integration, reported issues and sent fixes! [ha-acwd](https://github.com/funkadelic/ha-acwd) is actively maintained and does everything this one did, and more. It supports ACWD's new verification-code sign-in, imports hourly usage and cost into the Energy dashboard with correct totals, and can backfill missing days. You can install it from HACS.
+>
+> **Switching over:**
+> 1. Install **ACWD Water Usage** from [ha-acwd](https://github.com/funkadelic/ha-acwd) (HACS, or follow its [installation guide](https://github.com/funkadelic/ha-acwd/blob/main/INSTALLATION.md)), add the integration, and sign in with the code ACWD sends.
+> 2. In **Settings → Dashboards → Energy**, change your water source to **ACWD Water Hourly Usage - Meter …**.
+> 3. Remove this integration (domain `acwd_water_usage`) from **Settings → Devices & Services** and from HACS.
+>
+> The two use different domains, so you can run both while you switch.
+
 The ACWD Water Usage is an integration for Home Assistant that enables users to monitor their water consumption data provided by the Alameda County Water District. This custom component fetches water usage details, billing information, and presents historical usage data in an easily digestible format within the Home Assistant UI.
 
 ## Features
