@@ -25,7 +25,17 @@ Once you have installed the ACWD Water Usage integration, you can configure it d
 4. When prompted, enter your ACWD portal credentials:
     - **Username**: Enter the username associated with your ACWD account.
     - **Password**: Enter the password for your ACWD account.
-5. After entering your credentials, click **SUBMIT** to log in and retrieve your water usage data.
+5. After entering your credentials, click **SUBMIT**.
+6. ACWD now requires a one-time verification code at sign-in (multi-factor authentication, added December 2026). Choose whether the code goes to your email or phone, then enter the code you receive. If it doesn't arrive, tick **Send me a new code** and submit.
+
+### Verification codes and staying signed in
+
+Every new sign-in to the ACWD portal needs a verification code, so the integration stays signed in instead of signing in and out on each update:
+
+- It keeps the portal session alive between updates (the portal ends idle sessions after 20 minutes) and saves the session, so a Home Assistant restart doesn't need a new code.
+- If the session ends anyway (for example, after Home Assistant was off for a while), Home Assistant shows **Reauthentication required** for ACWD Water Usage. Open it, submit, and enter the new code ACWD sends.
+
+To try the login outside Home Assistant, run `python3 scripts/acwd_cli.py you@example.com` (needs `pip install requests beautifulsoup4`). Add `--watch` to see how long the portal keeps a session.
 
 <img width="350" alt="ACWD Water Usage Login" src="https://github.com/parvez/acwd_water_usage/assets/126749/eb7a691b-0adb-4539-8d08-8005f39b85f2">
 
@@ -48,6 +58,17 @@ We recommend users to take this into consideration when viewing their water usag
 
 1. Copy the custom component files to your Home Assistant configuration directory under `custom_components/acwd_water_usage/`.
 2. Restart Home Assistant to pick up the new integration.
+
+If you are upgrading from version 1.0.x, restart Home Assistant after updating; it will ask you to re-authenticate ACWD Water Usage once to enter a verification code.
+
+### Development
+
+Run the tests with:
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
 
 ### Configuring the ApexCharts Card
 
