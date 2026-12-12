@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ACWD Water Usage",
+        "description": "Sign in with your ACWD customer portal (portal.acwd.org) account. ACWD now asks for a one-time verification code at sign-in, sent by email or text message.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "mfa_method": {
+        "title": "Verification code",
+        "description": "Where should ACWD send your verification code?",
+        "data": {
+          "mfa_method": "Send the code by"
+        }
+      },
+      "mfa_code": {
+        "title": "Enter the verification code",
+        "description": "ACWD sent a {length}-digit code to {destination}. It can take a minute to arrive. To get a new code instead, tick the box and submit.",
+        "data": {
+          "code": "Verification code",
+          "resend": "Send me a new code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to ACWD again",
+        "description": "The ACWD portal session for {username} has ended, and the portal needs a new verification code. Submit to have one sent. Fill in the password only if you have changed it.",
+        "data": {
+          "password": "New password (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "ACWD did not accept the username or password.",
+      "cannot_connect": "Could not reach the ACWD portal. Try again in a few minutes.",
+      "invalid_code": "ACWD did not accept that code. Check it and try again, or send a new code.",
+      "send_failed": "ACWD could not send a verification code. Wait a couple of minutes and try again.",
+      "code_resent": "A new code is on its way.",
+      "session_expired": "The sign-in timed out, so ACWD sent a new code. Enter the new code.",
+      "no_mfa_method": "Your ACWD account has no email address or phone number for verification codes. Add one on portal.acwd.org.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This ACWD account is already set up.",
+      "reauth_successful": "Signed in to ACWD again. Water usage will resume updating."
+    }
+  }
+}
